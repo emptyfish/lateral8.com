@@ -25,6 +25,8 @@ jobs:
           cache: 'npm'
           cache-dependency-path: site/package-lock.json
       - uses: actions/configure-pages@v4
+        with:
+          enablement: true
       - run: npm ci
         working-directory: site
       - run: npm run build
