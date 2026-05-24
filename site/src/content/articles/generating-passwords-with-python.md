@@ -11,7 +11,6 @@ This script came from a thought as I was changing passwords on a few sites. As a
 The final result shown below does all of the following:
 
 - Calling the script with no parameters returns an **18-character string** with 2 uppercase letters, 3 digits, and 3 special characters.
-- You can pass arguments to enable prompts, ex. `--prompt=y` When you enable prompts you can customize the length of the string and the minimum number of characters in each category.
 - Prompt also allows you to limit the special characters used in the generated output (many web sites only allow certain special characters).
 * The output string will not contain any duplicate characters; I added this as a quick fix for issues with consecutive character checks in some web sites.
 * You can also bypass prompts and still create a longer password by passing ex. `--length=20` when running the script.
