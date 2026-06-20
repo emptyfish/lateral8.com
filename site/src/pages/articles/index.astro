@@ -18,21 +18,29 @@ const posts = (await getCollection('articles')).sort(
 	</head>
 	<body class="min-h-screen flex flex-col">
 		<Header />
-		<main class="flex-1 max-w-2xl mx-auto px-4 sm:px-6 py-14 w-full">
-			<h1 class="text-2xl font-bold text-ink mb-10">Articles</h1>
-			<ul class="space-y-9">
+		<main class="flex-1 max-w-2xl mx-auto px-4 sm:px-6 py-16 w-full">
+			<p class="reveal font-mono text-[11px] uppercase tracking-[0.32em] text-accent mb-5">
+				The Index
+			</p>
+			<h1 class="reveal font-serif text-4xl sm:text-5xl tracking-tight text-ink mb-12">
+				All writing
+			</h1>
+			<ul>
 				{
-					posts.map((post) => (
-						<li class="border-b border-border pb-9 last:border-0 last:pb-0">
+					posts.map((post, i) => (
+						<li
+							class="reveal py-8 border-t border-border last:border-b"
+							style={`transition-delay:${Math.min(i, 6) * 50}ms`}
+						>
 							<a href={`/articles/${post.id}/`} class="group block no-underline">
-								<p class="text-xs text-muted mb-2 tabular-nums">
+								<p class="font-mono text-[11px] uppercase tracking-wide text-meta mb-3 tabular-nums">
 									<FormattedDate date={post.data.pubDate} />
 								</p>
-								<h2 class="text-lg font-semibold text-ink group-hover:text-accent transition-colors leading-snug">
+								<h2 class="font-serif text-2xl sm:text-[28px] leading-snug text-ink group-hover:text-accent transition-colors">
 									{post.data.title}
 								</h2>
 								{post.data.description && (
-									<p class="mt-2 text-sm text-muted leading-relaxed">
+									<p class="mt-2 font-body text-base leading-relaxed text-muted">
 										{post.data.description}
 									</p>
 								)}

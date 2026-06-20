@@ -18,44 +18,58 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 	<body class="min-h-screen flex flex-col">
 		<Header />
 		<main class="flex-1">
+			<!-- Title band -->
+			<section class="bg-band border-b border-band-edge">
+				<div class="max-w-2xl mx-auto px-4 sm:px-6 py-12 text-center">
+					<div class="flex items-center justify-center gap-3 mb-5" aria-hidden="true">
+						<span class="h-px w-6 bg-accent"></span>
+						<span class="font-serif text-lg text-accent leading-none">∞</span>
+						<span class="h-px w-6 bg-accent"></span>
+					</div>
+					<h1 class="font-serif text-4xl sm:text-5xl leading-[1.08] tracking-tight text-ink">
+						{title}
+					</h1>
+					{
+						description && (
+							<p class="mt-5 font-body italic text-lg leading-snug text-muted">
+								{description}
+							</p>
+						)
+					}
+					<p class="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-meta tabular-nums">
+						<FormattedDate date={pubDate} />
+						{updatedDate && (
+							<span> · Updated <FormattedDate date={updatedDate} /></span>
+						)}
+					</p>
+				</div>
+			</section>
+
 			<article class="max-w-2xl mx-auto px-4 sm:px-6 py-14">
 				{
 					heroImage && (
-						<div class="mb-10">
-							<Image
-								width={1020}
-								height={510}
-								src={heroImage}
-								alt=""
-								class="rounded-lg w-full"
-							/>
+						<div class="reveal mb-12">
+							<Image width={1020} height={510} src={heroImage} alt="" class="rounded-lg w-full" />
 						</div>
 					)
 				}
 
-				<header class="mb-10">
-					<p class="text-xs text-muted mb-3 tabular-nums">
-						<FormattedDate date={pubDate} />
-						{
-							updatedDate && (
-								<span class="italic">
-									{' '}&middot; Updated <FormattedDate date={updatedDate} />
-								</span>
-							)
-						}
-					</p>
-					<h1 class="text-3xl sm:text-4xl font-bold text-ink leading-tight mb-6">
-						{title}
-					</h1>
-					<hr class="border-border" />
-				</header>
-
-				<div class="prose prose-neutral max-w-none">
+				<div class="reveal prose prose-neutral max-w-none">
 					<slot />
 				</div>
 
-				<div class="mt-14 pt-8 border-t border-border">
-					<a href="/articles" class="text-sm text-accent hover:text-accent-dark transition-colors no-underline">
+				<!-- End mark -->
+				<div class="mt-16 flex items-center gap-4" aria-hidden="true">
+					<span class="flex-1 h-px bg-border"></span>
+					<span class="font-serif text-xl text-accent leading-none">∞</span>
+					<span class="flex-1 h-px bg-border"></span>
+				</div>
+
+				<div class="mt-10">
+					<a
+						href="/articles"
+						class="font-mono text-[11px] uppercase tracking-[0.18em] text-accent hover:text-accent-dark transition-colors no-underline"
+					>
 						← All articles
 					</a>
 				</div>

@@ -9,6 +9,34 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 const posts = (await getCollection('articles'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 5);
+
+const QUOTES = [
+	{ text: 'I have no special talent. I am only passionately curious.', author: 'Albert Einstein' },
+	{ text: 'The mind once stretched by a new idea never returns to its original dimensions.', author: 'Oliver Wendell Holmes' },
+	{ text: 'The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.', author: 'Marcel Proust' },
+	{ text: 'Education is not the filling of a pail, but the lighting of a fire.', author: 'W.B. Yeats' },
+	{ text: 'The difficulty lies not so much in developing new ideas as in escaping from old ones.', author: 'John Maynard Keynes' },
+	{ text: 'Wonder is the beginning of wisdom.', author: 'Socrates' },
+	{ text: 'Learning never exhausts the mind.', author: 'Leonardo da Vinci' },
+	{ text: 'We cannot solve our problems with the same thinking we used when we created them.', author: 'Albert Einstein' },
+	{ text: 'To read without reflecting is like eating without digesting.', author: 'Edmund Burke' },
+	{ text: 'What we know is a drop, what we don\'t know is an ocean.', author: 'Isaac Newton' },
+	{ text: 'Literature tells you something about life that life itself can\'t tell you.', author: 'Richard Ford' },
+	{ text: 'Find what causes a commotion in your heart. Find a way to write about that.', author: 'Richard Ford' },
+	{ text: 'Writing is the closest we will ever get to immortality.', author: 'Michael Chabon' },
+	{ text: 'Remembering a man\'s stories makes him immortal, did you know that?', author: 'Daniel Wallace' },
+	{ text: 'Children see magic because they look for it.', author: 'Christopher Moore' },
+	{ text: 'Reality leaves a lot to the imagination.', author: 'John Lennon' },
+];
+
+let quoteText = '';
+let quoteAuthor = '';
+
+if (import.meta.env.DISABLE_QUOTE !== 'true') {
+	const pick = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+	quoteText = pick.text;
+	quoteAuthor = pick.author;
+}
 ---
 
 <!doctype html>
@@ -19,42 +47,67 @@ const posts = (await getCollection('articles'))
 	<body class="min-h-screen flex flex-col">
 		<Header />
 		<main class="flex-1">
-
-			<section class="border-b border-border py-20 sm:py-28">
-
-<!-- Content -->
-				<div class="relative max-w-2xl mx-auto px-4 sm:px-6">
-					<h1 class="text-4xl sm:text-5xl font-bold text-ink leading-tight">
-						lateral8
-					</h1>
-				</div>
+			<!-- Hero -->
+			<section class="reveal max-w-2xl mx-auto px-4 sm:px-6 pt-16 pb-12">
+				<p class="font-mono text-[11px] uppercase tracking-[0.32em] text-accent mb-6">
+					Selected Writing — Est. 2026
+				</p>
+				{quoteText ? (
+					<>
+						<h1 class="font-serif text-5xl sm:text-6xl leading-[1.1] tracking-tight text-ink">
+							{quoteText}
+						</h1>
+						{quoteAuthor && (
+							<p class="font-mono text-[11px] tracking-wide text-meta mt-5">— {quoteAuthor}</p>
+						)}
+					</>
+				) : (
+					<>
+						<h1 class="font-serif text-5xl sm:text-6xl leading-[1.1] tracking-tight text-ink">
+							I have no special talent. I am only passionately curious.
+						</h1>
+						<p class="font-mono text-[11px] tracking-wide text-meta mt-5">— Albert Einstein</p>
+					</>
+				)}
 			</section>
 
-			<!-- Recent articles -->
+			<!-- The index -->
 			{
 				posts.length > 0 && (
-					<section class="max-w-2xl mx-auto px-4 sm:px-6 py-14">
-						<h2 class="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent/70 mb-8">
-							Recent Articles
-						</h2>
-						<ul class="space-y-7">
-							{posts.map((post) => (
-								<li>
-									<a href={`/articles/${post.id}/`} class="group flex items-baseline gap-5 no-underline">
-										<span class="text-xs text-muted shrink-0 w-24 tabular-nums">
-											<FormattedDate date={post.data.pubDate} />
+					<section class="max-w-2xl mx-auto px-4 sm:px-6 pb-24">
+						<div class="reveal flex items-baseline justify-between mb-1">
+							<span class="font-mono text-[11px] uppercase tracking-[0.22em] text-meta">The Index</span>
+							<span class="font-mono text-[11px] tracking-wide text-border">
+								{posts.length} {posts.length === 1 ? 'piece' : 'pieces'}
+							</span>
+						</div>
+						<ul>
+							{posts.map((post, i) => (
+								<li
+									class="reveal flex items-baseline justify-between gap-6 py-6 border-t border-border last:border-b"
+									style={`transition-delay:${i * 70}ms`}
+								>
+									<span class="flex items-baseline gap-6 min-w-0">
+										<span class="font-mono text-xs text-accent w-[22px] shrink-0">
+											{String(i + 1).padStart(2, '0')}
 										</span>
-										<span class="text-ink group-hover:text-accent transition-colors font-medium leading-snug">
+										<a
+											href={`/articles/${post.id}/`}
+											class="link-draw font-serif text-3xl sm:text-[40px] leading-tight text-ink no-underline"
+										>
 											{post.data.title}
-										</span>
-									</a>
+										</a>
+									</span>
+									<span class="font-mono text-[11px] tracking-wide text-meta shrink-0 pl-4 tabular-nums">
+										<FormattedDate date={post.data.pubDate} />
+									</span>
 								</li>
 							))}
 						</ul>
 						{posts.length >= 5 && (
 							<a
 								href="/articles"
-								class="inline-block mt-10 text-sm text-accent hover:text-accent-dark transition-colors no-underline"
+								class="inline-block mt-10 font-mono text-[11px] uppercase tracking-[0.18em] text-accent hover:text-accent-dark transition-colors no-underline"
 							>
 								All articles →
 							</a>
@@ -62,7 +115,6 @@ const posts = (await getCollection('articles'))
 					</section>
 				)
 			}
-
 		</main>
 		<Footer />
 	</body>

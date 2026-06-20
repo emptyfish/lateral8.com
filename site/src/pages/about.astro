@@ -1,19 +1,41 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
 ---
 
-<Layout
-	title="About"
-	description="About lateral8"
-	pubDate={new Date('May 23 2026')}
->
-	<p>
-		This is my personal site where I write about things I find interesting —
-		mostly technology, software, and whatever else is on my mind.
-	</p>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`About · ${SITE_TITLE}`} description="About lateral8" />
+	</head>
+	<body class="min-h-screen flex flex-col">
+		<Header />
+		<main class="flex-1 max-w-2xl mx-auto px-4 sm:px-6 py-20 w-full">
+			<p class="reveal font-mono text-[11px] uppercase tracking-[0.32em] text-accent mb-8">
+				About
+			</p>
 
-	<p>
-		You can reach me at <a href="https://lateral8.com">lateral8.com</a>. The source for this site
-		is on <a href="https://github.com">GitHub</a>.
-	</p>
-</Layout>
+			<div class="reveal font-serif text-3xl sm:text-[34px] leading-[1.25] tracking-tight text-ink max-w-xl">
+				<p>
+					lateral8 is a personal site and a quiet place for occasional writing —
+					mostly technology, software, and whatever else is worth thinking
+					through slowly.
+				</p>
+			</div>
+
+			<div class="reveal mt-12 font-mono text-[13px] leading-relaxed text-muted">
+				<p>
+					Reach me at
+					<a href="mailto:hello@lateral8.com" class="text-accent hover:text-accent-dark transition-colors">hello@lateral8.com</a>.
+				</p>
+				<p class="mt-1">
+					Source on
+					<a href="https://github.com" class="text-accent hover:text-accent-dark transition-colors">GitHub</a>.
+				</p>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
